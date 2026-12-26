@@ -1,0 +1,47 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local rules, design, and guide docs
+.cursor/rules/
+*.mdc
+README.md
+PAGES.md
+*plan*.md
+*Plan*.md
+*PLAN*.md
+Design_system.md
+DESIGN_SYSTEM.md
+FRONTEND_UI_SETUP.md
+frontend _ui_guide.md
+*guide*.md
+*Guide*.md
+*design*.md
+*Design*.md
+design/
