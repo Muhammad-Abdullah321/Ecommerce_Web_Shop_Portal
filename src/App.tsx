@@ -5,6 +5,7 @@ import { ProductsPage } from "@/pages/products"
 import { CategoryPage } from "@/pages/category"
 import { ProductDetailPage } from "@/pages/product-detail"
 import { LoginPage } from "@/pages/login"
+import { RegisterPage } from "@/pages/register"
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/categories/:id" element={<CategoryPage />} />
         <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
