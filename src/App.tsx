@@ -15,6 +15,7 @@ import { CheckoutPage } from "@/pages/checkout"
 import { OrdersPage } from "@/pages/orders"
 import { OrderDetailPage } from "@/pages/order-detail"
 import { ProfilePage } from "@/pages/profile"
+import { PaymentSuccessPage } from "@/pages/payment-success"
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:orderId" element={<OrderDetailPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/payment/success" element={<PaymentSuccessPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
