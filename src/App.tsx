@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router"
+import { RequireCustomer } from "@/components/auth/guards"
 import { ShopLayout } from "@/components/layout/shop-layout"
 import { HomePage } from "@/pages/home"
 import { ProductsPage } from "@/pages/products"
@@ -9,6 +10,7 @@ import { RegisterPage } from "@/pages/register"
 import { VerifyPage } from "@/pages/verify"
 import { ForgotPasswordPage } from "@/pages/forgot-password"
 import { ResetPasswordPage } from "@/pages/reset-password"
+import { CartPage } from "@/pages/cart"
 
 export default function App() {
   return (
@@ -23,6 +25,9 @@ export default function App() {
         <Route path="/verify" element={<VerifyPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route element={<RequireCustomer />}>
+          <Route path="/cart" element={<CartPage />} />
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
