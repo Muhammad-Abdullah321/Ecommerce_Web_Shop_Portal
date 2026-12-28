@@ -7,6 +7,7 @@ import { ProductDetailPage } from "@/pages/product-detail"
 import { LoginPage } from "@/pages/login"
 import { RegisterPage } from "@/pages/register"
 import { VerifyPage } from "@/pages/verify"
+import { ForgotPasswordPage } from "@/pages/forgot-password"
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/verify" element={<VerifyPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
