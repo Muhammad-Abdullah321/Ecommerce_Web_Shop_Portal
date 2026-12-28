@@ -12,6 +12,7 @@ import { ForgotPasswordPage } from "@/pages/forgot-password"
 import { ResetPasswordPage } from "@/pages/reset-password"
 import { CartPage } from "@/pages/cart"
 import { CheckoutPage } from "@/pages/checkout"
+import { OrdersPage } from "@/pages/orders"
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
         <Route element={<RequireCustomer />}>
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
