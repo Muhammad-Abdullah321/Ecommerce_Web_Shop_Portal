@@ -4,6 +4,7 @@ import { Menu, Search, ShoppingBag, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { StoreLogo } from "@/components/brand/store-logo"
 import { PageContainer } from "@/components/shared/page-container"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { api } from "@/lib/api"
@@ -62,7 +63,9 @@ export function ShopLayout() {
               </nav>
             </SheetContent>
           </Sheet>
-          <Link to="/" className="font-heading text-2xl">Atelier</Link>
+          <Link to="/" aria-label="OrderDine home" className="shrink-0">
+            <StoreLogo />
+          </Link>
           <nav className="hidden items-center gap-6 text-sm md:flex">
             <Link to="/products" className="hover:text-muted-foreground">Products</Link>
             {categories.map((category) => (

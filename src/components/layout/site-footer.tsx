@@ -1,4 +1,5 @@
 import { Mail } from "lucide-react"
+import { StoreLogo } from "@/components/brand/store-logo"
 import { PageContainer } from "@/components/shared/page-container"
 
 const email = "abdullah03362@gmail.com"
@@ -26,7 +27,7 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-border">
       <PageContainer className="flex flex-col items-center gap-6 py-10 text-center">
         <div className="flex flex-col items-center">
-          <p className="font-heading text-2xl">Atelier</p>
+          <StoreLogo />
           <p className="mt-2 text-sm">Made By Muhammad Abdullah</p>
           <a href={`mailto:${email}`} className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
             <Mail className="size-4" />
