@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { PageContainer } from "@/components/shared/page-container"
+import { SiteFooter } from "@/components/layout/site-footer"
 import { api } from "@/lib/api"
 import { useAuth } from "@/lib/auth"
 
@@ -38,7 +39,7 @@ export function ShopLayout() {
   }
 
   return (
-    <div className="min-h-svh bg-background">
+    <div className="flex min-h-svh flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <PageContainer className="flex h-16 items-center gap-4">
           <Sheet open={open} onOpenChange={setOpen}>
@@ -84,14 +85,10 @@ export function ShopLayout() {
           </div>
         </PageContainer>
       </header>
-      <main>
+      <main className="flex-1">
         <Outlet />
       </main>
-      <footer className="mt-16 border-t border-border py-8">
-        <PageContainer>
-          <p className="text-sm text-muted-foreground">Atelier. A considered catalog.</p>
-        </PageContainer>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
