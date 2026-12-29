@@ -4,6 +4,7 @@ import { mediaUrl, money } from "@/lib/format"
 export type ProductCardData = {
   id: string
   name: string
+  description?: string | null
   price: string | number
   imageUrl?: string | null
   stock: number
@@ -25,6 +26,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       </div>
       <div className="p-4">
         <p className="text-sm">{product.name}</p>
+        {product.description ? (
+          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{product.description}</p>
+        ) : null}
         <p className="mt-2 text-sm text-muted-foreground">{money(product.price)}</p>
       </div>
     </Link>
