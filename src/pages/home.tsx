@@ -28,7 +28,7 @@ export function HomePage() {
         const lists = await Promise.all(
           shown.map((category) => api<ProductList>(`/api/products?categoryId=${category.id}&limit=2`)),
         )
-        setProducts(lists.flatMap((list) => list.products))
+        setProducts(lists.flatMap((list) => list.products).filter((product) => product.imageUrl))
       } finally {
         setLoading(false)
       }

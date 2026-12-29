@@ -7,8 +7,11 @@ import { NativeSelect } from "@/components/shared/native-select"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { api } from "@/lib/api"
 
-type Category = { id: string; name: string }
-type ProductList = { products: ProductCardData[]; total: number; page: number; limit: number }
+type Category = { id: string; name: string; slug: string }
+
+const featuredSlugs = ["electronics", "fashion", "footwear", "home"]
+type ShopProduct = ProductCardData & { categoryId?: string }
+type ProductList = { products: ShopProduct[]; total: number; page: number; limit: number }
 
 export function ProductsPage() {
   const [params, setParams] = useSearchParams()
@@ -25,17 +28,38 @@ export function ProductsPage() {
 
   useEffect(() => {
     void (async () => {
-      const query = new URLSearchParams({ page: String(page), limit: "12" })
+      const query = new URLSearchParams({ page: "1", limit: "100" })
       if (search) query.set("search", search)
       if (categoryId) query.set("categoryId", categoryId)
       const [list, cats] = await Promise.all([
         api<ProductList>(`/api/products?${query}`),
         api<Category[]>("/api/categories"),
       ])
-      setData(list)
-      setCategories(cats)
+      const featured = featuredSlugs
+        .map((slug) => cats.find((category) => category.slug === slug))
+        .filter((category): category is Category => Boolean(category))
+      const featuredIds = new Set(featured.map((category) => category.id))
+      const visible = list.products.filter((product) => (
+        Boolean(product.imageUrl) && (!featuredIds.size || featuredIds.has(product.categoryId ?? ""))
+      ))
+      const totalPages = Math.max(1, Math.ceil(visible.length / 12))
+      const currentPage = Math.min(Math.max(page, 1), totalPages)
+      if (currentPage !== page) {
+        const next = new URLSearchParams(params)
+        next.set("page", String(currentPage))
+        setParams(next)
+        return
+      }
+      const start = (currentPage - 1) * 12
+      setData({
+        products: visible.slice(start, start + 12),
+        total: visible.length,
+        page: currentPage,
+        limit: 12,
+      })
+      setCategories(featured.length ? featured : cats)
     })()
-  }, [search, categoryId, page])
+  }, [search, categoryId, page, params, setParams])
 
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.limit)) : 1
 
@@ -70,6 +94,9 @@ export function ProductsPage() {
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {data?.products.map((product) => <ProductCard key={product.id} product={product} />)}
       </div>
+      {data && data.products.length === 0 ? (
+        <p className="mt-10 text-sm text-muted-foreground">No products found.</p>
+      ) : null}
       <div className="mt-10 flex items-center gap-3">
         <Button variant="outline" disabled={page <= 1} onClick={() => update({ page: String(page - 1) })}>Previous</Button>
         <span className="text-sm text-muted-foreground">Page {page} of {totalPages}</span>
