@@ -132,7 +132,7 @@ export function ProductDetailPage() {
           <h2 className="text-2xl">Comments</h2>
           <div className="mt-4 grid gap-4">
             {comments.map((comment) => (
-              <div key={comment.id} className="rounded-[10px] border border-border p-4">
+              <div key={comment.id} className="rounded-[10px] border border-border bg-card p-4">
                 <p className="text-sm">{comment.user.first_Name} {comment.user.last_Name} · {comment.rating}/5</p>
                 <p className="mt-2 text-sm text-muted-foreground">{comment.text}</p>
                 {ownComment?.id === comment.id ? (

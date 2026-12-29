@@ -42,7 +42,7 @@ export function CheckoutPage() {
   return (
     <PageContainer className="py-12">
       <h1 className="text-4xl">Checkout</h1>
-      <form onSubmit={onSubmit} className="mt-8 grid max-w-xl gap-4">
+      <form onSubmit={onSubmit} className="mt-8 grid max-w-xl gap-4 rounded-[14px] border border-border bg-card p-6">
         <Field label="Shipping address" htmlFor="address">
           <Textarea id="address" value={shippingAddress} onChange={(event) => setShippingAddress(event.target.value)} required minLength={5} />
         </Field>

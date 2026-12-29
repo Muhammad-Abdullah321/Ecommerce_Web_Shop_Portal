@@ -11,8 +11,8 @@ export type ProductCardData = {
 
 export function ProductCard({ product }: { product: ProductCardData }) {
   return (
-    <Link to={`/products/${product.id}`} className="group block">
-      <div className="overflow-hidden rounded-[10px] border border-border bg-warm">
+    <Link to={`/products/${product.id}`} className="group block overflow-hidden rounded-[10px] border border-border bg-card">
+      <div className="overflow-hidden bg-warm">
         {product.imageUrl ? (
           <img
             src={mediaUrl(product.imageUrl)}
@@ -23,9 +23,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           <div className="aspect-[4/5] w-full bg-muted" />
         )}
       </div>
-      <div className="mt-3">
+      <div className="p-4">
         <p className="text-sm">{product.name}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{money(product.price)}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{money(product.price)}</p>
       </div>
     </Link>
   )

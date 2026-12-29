@@ -63,7 +63,7 @@ export function CartPage() {
       ) : (
         <div className="mt-8 grid gap-6">
           {cart.items.map((item) => (
-            <div key={item.productId} className="flex flex-col gap-4 rounded-[10px] border border-border p-4 sm:flex-row sm:items-center">
+            <div key={item.productId} className="flex flex-col gap-4 rounded-[10px] border border-border bg-card p-4 sm:flex-row sm:items-center">
               {item.product.imageUrl ? <img src={mediaUrl(item.product.imageUrl)} alt="" className="h-24 w-20 rounded-[6px] object-cover" /> : <div className="h-24 w-20 rounded-[6px] bg-warm" />}
               <div className="flex-1">
                 <p>{item.product.name}</p>

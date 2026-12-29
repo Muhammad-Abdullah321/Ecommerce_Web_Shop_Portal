@@ -39,7 +39,7 @@ export function HomePage() {
     <div>
       <section className="relative min-h-[72vh] overflow-hidden">
         <img src="/hero.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[#111111]/45" />
+        <div className="absolute inset-0 bg-[#111111]/35" />
         <PageContainer className="relative flex min-h-[72vh] items-end py-16 md:py-24">
           <div className="max-w-2xl text-white">
             <p className="text-sm text-white/80">New season</p>
@@ -53,7 +53,7 @@ export function HomePage() {
         <h2 className="text-3xl">Categories</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {loading ? <Skeleton className="aspect-[4/5]" /> : categories.map((category) => (
-            <Link key={category.id} to={`/categories/${category.id}`} className="group overflow-hidden rounded-[10px] border border-border">
+            <Link key={category.id} to={`/categories/${category.id}`} className="group overflow-hidden rounded-[10px] border border-border bg-card">
               <div className="aspect-[4/5] bg-warm">
                 {category.imageUrl ? (
                   <img src={mediaUrl(category.imageUrl)} alt={category.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />

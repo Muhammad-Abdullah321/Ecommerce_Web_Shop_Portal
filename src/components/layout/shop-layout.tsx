@@ -40,8 +40,8 @@ export function ShopLayout() {
   }
 
   return (
-    <div className="flex min-h-svh flex-col bg-background">
-      <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <div className="flex min-h-svh flex-col bg-warm">
+      <header className="sticky top-0 z-40 border-b border-border bg-card">
         <PageContainer className="flex h-16 items-center gap-4">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger render={<Button variant="ghost" size="icon" className="md:hidden" />}>

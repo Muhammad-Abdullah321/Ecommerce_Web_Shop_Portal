@@ -19,7 +19,7 @@ export function OrdersPage() {
       <h1 className="text-4xl">Orders</h1>
       <div className="mt-8 grid gap-4">
         {orders.map((order) => (
-          <Link key={order.id} to={`/orders/${order.id}`} className="flex items-center justify-between rounded-[10px] border border-border p-4">
+          <Link key={order.id} to={`/orders/${order.id}`} className="flex items-center justify-between rounded-[10px] border border-border bg-card p-4">
             <div>
               <p>{order.id.slice(0, 8)}</p>
               <p className="text-sm text-muted-foreground">{formatDate(order.createdAt)}</p>

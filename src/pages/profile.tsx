@@ -59,7 +59,7 @@ export function ProfilePage() {
       <h1 className="text-4xl">Profile</h1>
       <p className="mt-2 text-sm text-muted-foreground">{profile?.email}</p>
       <p className="mt-4 text-sm"><Link to="/orders" className="underline">View orders</Link></p>
-      <form onSubmit={onSave} className="mt-8 grid max-w-xl gap-4">
+      <form onSubmit={onSave} className="mt-8 grid max-w-xl gap-4 rounded-[14px] border border-border bg-card p-6">
         <Field label="First name" htmlFor="firstName"><Input id="firstName" value={firstName} onChange={(event) => setFirstName(event.target.value)} /></Field>
         <Field label="Last name" htmlFor="lastName"><Input id="lastName" value={lastName} onChange={(event) => setLastName(event.target.value)} /></Field>
         <Field label="Address" htmlFor="address"><Input id="address" value={address} onChange={(event) => setAddress(event.target.value)} /></Field>

@@ -24,7 +24,7 @@ function LinkedinLogo() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-border">
+    <footer className="mt-auto border-t border-border bg-card">
       <PageContainer className="flex flex-col items-center gap-6 py-10 text-center">
         <div className="flex flex-col items-center">
           <StoreLogo />

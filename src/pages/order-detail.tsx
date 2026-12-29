@@ -61,7 +61,7 @@ export function OrderDetailPage() {
       <p className="mt-2 text-sm text-muted-foreground">{formatDate(order.createdAt)}</p>
       <div className="mt-8 grid gap-3">
         {order.items.map((item) => (
-          <div key={item.id} className="flex justify-between rounded-[10px] border border-border p-4">
+          <div key={item.id} className="flex justify-between rounded-[10px] border border-border bg-card p-4">
             <span>{item.product.name} × {item.quantity}</span>
             <span>{money(item.price)}</span>
           </div>

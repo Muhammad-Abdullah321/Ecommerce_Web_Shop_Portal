@@ -29,7 +29,7 @@ export function RegisterPage() {
 
   return (
     <PageContainer className="flex min-h-[70vh] items-center justify-center py-16">
-      <form onSubmit={onSubmit} className="w-full max-w-md rounded-[14px] border border-border p-8">
+      <form onSubmit={onSubmit} className="w-full max-w-md rounded-[14px] border border-border bg-card p-8">
         <h1 className="text-4xl">Create account</h1>
         <div className="mt-8 grid gap-4">
           <Field label="First name" htmlFor="firstName"><Input id="firstName" value={firstName} onChange={(event) => setFirstName(event.target.value)} required /></Field>

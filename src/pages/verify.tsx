@@ -28,7 +28,7 @@ export function VerifyPage() {
 
   return (
     <PageContainer className="flex min-h-[70vh] items-center justify-center py-16">
-      <form onSubmit={onSubmit} className="w-full max-w-md rounded-[14px] border border-border p-8">
+      <form onSubmit={onSubmit} className="w-full max-w-md rounded-[14px] border border-border bg-card p-8">
         <h1 className="text-4xl">Verify email</h1>
         <p className="mt-3 text-sm text-muted-foreground">Enter the 6-digit code from the API log until real email sending exists.</p>
         <div className="mt-8 grid gap-4">
