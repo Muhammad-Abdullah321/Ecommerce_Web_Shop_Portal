@@ -18,7 +18,7 @@ export function CategoryPage() {
     void (async () => {
       const [nextCategory, list] = await Promise.all([
         api<Category>(`/api/categories/${id}`),
-        api<ProductList>(`/api/products?categoryId=${id}&limit=24`),
+        api<ProductList>(`/api/products?categoryId=${id}&limit=100`),
       ])
       setCategory(nextCategory)
       setProducts(list.products)
