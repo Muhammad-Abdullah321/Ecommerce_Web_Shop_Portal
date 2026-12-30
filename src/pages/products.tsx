@@ -8,10 +8,7 @@ import { ProductCard, type ProductCardData } from "@/components/shared/product-c
 import { api } from "@/lib/api"
 
 type Category = { id: string; name: string; slug: string }
-
-const featuredSlugs = ["electronics", "fashion", "footwear", "home"]
-type ShopProduct = ProductCardData & { categoryId?: string }
-type ProductList = { products: ShopProduct[]; total: number; page: number; limit: number }
+type ProductList = { products: ProductCardData[]; total: number; page: number; limit: number }
 
 export function ProductsPage() {
   const [params, setParams] = useSearchParams()
@@ -28,38 +25,17 @@ export function ProductsPage() {
 
   useEffect(() => {
     void (async () => {
-      const query = new URLSearchParams({ page: "1", limit: "100" })
+      const query = new URLSearchParams({ page: String(page), limit: "12" })
       if (search) query.set("search", search)
       if (categoryId) query.set("categoryId", categoryId)
       const [list, cats] = await Promise.all([
         api<ProductList>(`/api/products?${query}`),
         api<Category[]>("/api/categories"),
       ])
-      const featured = featuredSlugs
-        .map((slug) => cats.find((category) => category.slug === slug))
-        .filter((category): category is Category => Boolean(category))
-      const featuredIds = new Set(featured.map((category) => category.id))
-      const visible = list.products.filter((product) => (
-        Boolean(product.imageUrl) && (!featuredIds.size || featuredIds.has(product.categoryId ?? ""))
-      ))
-      const totalPages = Math.max(1, Math.ceil(visible.length / 12))
-      const currentPage = Math.min(Math.max(page, 1), totalPages)
-      if (currentPage !== page) {
-        const next = new URLSearchParams(params)
-        next.set("page", String(currentPage))
-        setParams(next)
-        return
-      }
-      const start = (currentPage - 1) * 12
-      setData({
-        products: visible.slice(start, start + 12),
-        total: visible.length,
-        page: currentPage,
-        limit: 12,
-      })
-      setCategories(featured.length ? featured : cats)
+      setData(list)
+      setCategories(cats)
     })()
-  }, [search, categoryId, page, params, setParams])
+  }, [search, categoryId, page])
 
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.limit)) : 1
 
