@@ -7,6 +7,7 @@ import { NativeSelect } from "@/components/shared/native-select"
 import { api, ApiError } from "@/lib/api"
 import { mediaUrl, money } from "@/lib/format"
 import { useAuth } from "@/lib/auth"
+import { buildProductUrl, extractUuid } from "@/lib/url-helpers"
 
 type Product = {
   id: string
@@ -31,6 +32,7 @@ type Cart = { id: string }
 
 export function ProductDetailPage() {
   const { id } = useParams()
+  const productId = extractUuid(id)
   const { profile } = useAuth()
   const customer = profile?.role === "USER" ? profile : null
   const navigate = useNavigate()
@@ -42,18 +44,22 @@ export function ProductDetailPage() {
   const [message, setMessage] = useState("")
 
   async function load() {
-    if (!id) return
+    if (!productId) return
     const [nextProduct, nextComments] = await Promise.all([
-      api<Product>(`/api/products/${id}`),
-      api<Comment[]>(`/api/products/${id}/comments`),
+      api<Product>(`/api/products/${productId}`),
+      api<Comment[]>(`/api/products/${productId}/comments`),
     ])
     setProduct(nextProduct)
     setComments(nextComments)
+    const canonical = buildProductUrl(nextProduct)
+    if (window.location.pathname !== canonical) {
+      navigate(canonical, { replace: true })
+    }
   }
 
   useEffect(() => {
     void load()
-  }, [id])
+  }, [productId, navigate])
 
   async function addToCart() {
     if (!customer) {
@@ -75,9 +81,9 @@ export function ProductDetailPage() {
 
   async function onComment(event: FormEvent) {
     event.preventDefault()
-    if (!id) return
+    if (!productId) return
     try {
-      await api(`/api/products/${id}/comments`, {
+      await api(`/api/products/${productId}/comments`, {
         method: "POST",
         body: JSON.stringify({ text, rating: Number(rating) }),
       })

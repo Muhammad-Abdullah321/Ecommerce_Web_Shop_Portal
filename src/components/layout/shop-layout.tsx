@@ -9,6 +9,7 @@ import { PageContainer } from "@/components/shared/page-container"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { api } from "@/lib/api"
 import { useAuth } from "@/lib/auth"
+import { buildCategoryUrl } from "@/lib/url-helpers"
 
 type Category = { id: string; name: string; slug: string }
 
@@ -49,7 +50,7 @@ export function ShopLayout() {
                 <Link to="/" onClick={() => setOpen(false)}>Home</Link>
                 <Link to="/products" onClick={() => setOpen(false)}>Products</Link>
                 {categories.map((category) => (
-                  <Link key={category.id} to={`/categories/${category.id}`} onClick={() => setOpen(false)}>{category.name}</Link>
+                  <Link key={category.id} to={buildCategoryUrl(category)} onClick={() => setOpen(false)}>{category.name}</Link>
                 ))}
                 <Link to="/cart" onClick={() => setOpen(false)}>Cart</Link>
                 <Link to={profile?.role === "USER" ? "/profile" : "/login"} onClick={() => setOpen(false)}>Account</Link>
@@ -62,7 +63,7 @@ export function ShopLayout() {
           <nav className="hidden min-w-0 flex-1 items-center gap-6 overflow-x-auto text-sm md:flex">
             <Link to="/products" className="shrink-0 hover:text-muted-foreground">Products</Link>
             {categories.map((category) => (
-              <Link key={category.id} to={`/categories/${category.id}`} className="shrink-0 hover:text-muted-foreground">{category.name}</Link>
+              <Link key={category.id} to={buildCategoryUrl(category)} className="shrink-0 hover:text-muted-foreground">{category.name}</Link>
             ))}
           </nav>
           <form onSubmit={onSearch} className="ml-auto hidden w-56 shrink-0 lg:block">

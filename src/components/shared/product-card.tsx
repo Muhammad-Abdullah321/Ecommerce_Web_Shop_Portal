@@ -1,5 +1,6 @@
 import { Link } from "react-router"
 import { mediaUrl, money } from "@/lib/format"
+import { buildProductUrl } from "@/lib/url-helpers"
 
 export type ProductCardData = {
   id: string
@@ -12,7 +13,7 @@ export type ProductCardData = {
 
 export function ProductCard({ product }: { product: ProductCardData }) {
   return (
-    <Link to={`/products/${product.id}`} className="group block overflow-hidden rounded-[10px] border border-border bg-card">
+    <Link to={buildProductUrl(product)} className="group block overflow-hidden rounded-[10px] border border-border bg-card">
       <div className="overflow-hidden bg-warm">
         {product.imageUrl ? (
           <img

@@ -5,6 +5,7 @@ import { ProductCard, type ProductCardData } from "@/components/shared/product-c
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api"
 import { mediaUrl } from "@/lib/format"
+import { buildCategoryUrl } from "@/lib/url-helpers"
 
 type Category = { id: string; name: string; slug: string; description?: string | null; imageUrl?: string | null }
 type ProductList = { products: ProductCardData[] }
@@ -47,7 +48,7 @@ export function HomePage() {
         <h2 className="text-3xl">Categories</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {loading ? <Skeleton className="aspect-[4/5]" /> : categories.map((category) => (
-            <Link key={category.id} to={`/categories/${category.id}`} className="group overflow-hidden rounded-[10px] border border-border bg-card">
+            <Link key={category.id} to={buildCategoryUrl(category)} className="group overflow-hidden rounded-[10px] border border-border bg-card">
               <div className="aspect-[4/5] bg-warm">
                 {category.imageUrl ? (
                   <img src={mediaUrl(category.imageUrl)} alt={category.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />

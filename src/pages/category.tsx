@@ -1,29 +1,36 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router"
+import { useNavigate, useParams } from "react-router"
 import { PageContainer } from "@/components/shared/page-container"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { api } from "@/lib/api"
 import { mediaUrl } from "@/lib/format"
+import { buildCategoryUrl, extractUuid } from "@/lib/url-helpers"
 
 type Category = { id: string; name: string; description?: string | null; imageUrl?: string | null }
 type ProductList = { products: ProductCardData[] }
 
 export function CategoryPage() {
   const { id } = useParams()
+  const categoryId = extractUuid(id)
+  const navigate = useNavigate()
   const [category, setCategory] = useState<Category | null>(null)
   const [products, setProducts] = useState<ProductCardData[]>([])
 
   useEffect(() => {
-    if (!id) return
+    if (!categoryId) return
     void (async () => {
       const [nextCategory, list] = await Promise.all([
-        api<Category>(`/api/categories/${id}`),
-        api<ProductList>(`/api/products?categoryId=${id}&limit=100`),
+        api<Category>(`/api/categories/${categoryId}`),
+        api<ProductList>(`/api/products?categoryId=${categoryId}&limit=100`),
       ])
       setCategory(nextCategory)
       setProducts(list.products)
+      const canonical = buildCategoryUrl(nextCategory)
+      if (window.location.pathname !== canonical) {
+        navigate(canonical, { replace: true })
+      }
     })()
-  }, [id])
+  }, [categoryId, navigate])
 
   return (
     <div>
