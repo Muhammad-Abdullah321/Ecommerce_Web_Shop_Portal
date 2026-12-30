@@ -1,12 +1,14 @@
 import { useEffect, useState, type FormEvent } from "react"
-import { Link, useNavigate, useParams } from "react-router"
+import { Link, useLocation, useNavigate, useParams } from "react-router"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { PageContainer } from "@/components/shared/page-container"
 import { NativeSelect } from "@/components/shared/native-select"
+import { QuantityStepper } from "@/components/shared/quantity-stepper"
 import { api, ApiError } from "@/lib/api"
 import { mediaUrl, money } from "@/lib/format"
 import { useAuth } from "@/lib/auth"
+import { stockStatus } from "@/lib/stock"
 import { buildProductUrl, extractUuid } from "@/lib/url-helpers"
 
 type Product = {
@@ -36,10 +38,13 @@ export function ProductDetailPage() {
   const { profile } = useAuth()
   const customer = profile?.role === "USER" ? profile : null
   const navigate = useNavigate()
+  const location = useLocation()
   const [product, setProduct] = useState<Product | null>(null)
   const [comments, setComments] = useState<Comment[]>([])
   const [text, setText] = useState("")
   const [rating, setRating] = useState("5")
+  const [quantity, setQuantity] = useState(1)
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [message, setMessage] = useState("")
 
@@ -61,22 +66,57 @@ export function ProductDetailPage() {
     void load()
   }, [productId, navigate])
 
-  async function addToCart() {
-    if (!customer) {
-      navigate("/login")
+  useEffect(() => {
+    setQuantity(1)
+    setMessage("")
+    setError("")
+  }, [productId])
+
+  useEffect(() => {
+    if (!product) return
+    if (product.stock < 1) {
+      setQuantity(1)
       return
     }
-    if (!product) return
+    setQuantity((current) => Math.min(Math.max(current, 1), product.stock))
+  }, [product])
+
+  function goToLogin() {
+    navigate("/login", { state: { from: location.pathname } })
+  }
+
+  async function addSelectedToCart() {
+    if (!customer) {
+      goToLogin()
+      return false
+    }
+    if (!product || product.stock < 1) return false
+    setBusy(true)
+    setError("")
+    setMessage("")
     try {
       const cart = await api<Cart>("/api/carts")
       await api("/api/cartItems", {
         method: "POST",
-        body: JSON.stringify({ cartId: cart.id, productId: product.id, quantity: 1 }),
+        body: JSON.stringify({ cartId: cart.id, productId: product.id, quantity }),
       })
-      setMessage("Added to cart.")
+      return true
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Unable to add to cart.")
+      return false
+    } finally {
+      setBusy(false)
     }
+  }
+
+  async function addToCart() {
+    const added = await addSelectedToCart()
+    if (added) setMessage("Added to cart.")
+  }
+
+  async function orderNow() {
+    const added = await addSelectedToCart()
+    if (added) navigate("/checkout")
   }
 
   async function onComment(event: FormEvent) {
@@ -128,10 +168,29 @@ export function ProductDetailPage() {
         <p className="mt-2 text-sm text-muted-foreground">
           {product.averageRating ? `${product.averageRating.toFixed(1)} average rating` : "No ratings yet"}
           {product.size ? ` · Size ${product.size}` : ""}
-          {` · ${product.stock} in stock`}
         </p>
         <p className="mt-6 text-muted-foreground">{product.description || "No description."}</p>
-        <Button className="mt-8" onClick={() => void addToCart()} disabled={product.stock < 1}>Add to cart</Button>
+        <div className="mt-8 grid gap-4">
+          <p className={`text-sm ${stockStatus(product.stock).className}`}>{stockStatus(product.stock).text}</p>
+          {product.stock > 0 ? (
+            <div>
+              <p className="mb-2 text-sm">Quantity</p>
+              <QuantityStepper value={quantity} max={product.stock} disabled={busy} onChange={setQuantity} />
+            </div>
+          ) : null}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Button onClick={() => void addToCart()} disabled={product.stock < 1 || busy}>
+              {busy ? "Adding…" : "Add to cart"}
+            </Button>
+            <Button variant="outline" onClick={() => void orderNow()} disabled={product.stock < 1 || busy}>
+              Order
+            </Button>
+          </div>
+          <Link to="/cart">
+            <Button variant="outline" className="w-full">View cart</Button>
+          </Link>
+          <p className="text-sm text-muted-foreground">Checkout uses your full cart.</p>
+        </div>
         {message ? <p className="mt-3 text-sm text-success">{message}</p> : null}
         {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
         <div className="mt-12">
