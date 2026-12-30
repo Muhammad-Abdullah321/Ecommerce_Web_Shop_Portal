@@ -9,8 +9,6 @@ import { mediaUrl } from "@/lib/format"
 type Category = { id: string; name: string; slug: string; description?: string | null; imageUrl?: string | null }
 type ProductList = { products: ProductCardData[] }
 
-const featuredSlugs = ["electronics", "fashion", "footwear", "home"]
-
 export function HomePage() {
   const [categories, setCategories] = useState<Category[]>([])
   const [products, setProducts] = useState<ProductCardData[]>([])
@@ -19,16 +17,12 @@ export function HomePage() {
   useEffect(() => {
     void (async () => {
       try {
-        const cats = await api<Category[]>("/api/categories")
-        const featured = featuredSlugs
-          .map((slug) => cats.find((category) => category.slug === slug))
-          .filter((category): category is Category => Boolean(category))
-        const shown = featured.length ? featured : cats.slice(0, 4)
-        setCategories(shown)
-        const lists = await Promise.all(
-          shown.map((category) => api<ProductList>(`/api/products?categoryId=${category.id}&limit=2`)),
-        )
-        setProducts(lists.flatMap((list) => list.products).filter((product) => product.imageUrl))
+        const [cats, list] = await Promise.all([
+          api<Category[]>("/api/categories"),
+          api<ProductList>("/api/products?limit=8"),
+        ])
+        setCategories(cats)
+        setProducts(list.products)
       } finally {
         setLoading(false)
       }
@@ -44,7 +38,7 @@ export function HomePage() {
           <div className="max-w-2xl text-white">
             <p className="text-sm text-white/80">New season</p>
             <h1 className="mt-3 text-5xl md:text-6xl">Quiet pieces, made to last.</h1>
-            <p className="mt-4 max-w-xl text-white/80">Electronics, fashion, footwear, and home pieces for everyday living.</p>
+            <p className="mt-4 max-w-xl text-white/80">Browse every category and shop when you are ready.</p>
             <Link to="/products" className="mt-8 inline-flex h-10 items-center rounded-[6px] bg-white px-4 text-sm text-[#111111]">Shop products</Link>
           </div>
         </PageContainer>
