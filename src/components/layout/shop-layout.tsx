@@ -12,8 +12,6 @@ import { useAuth } from "@/lib/auth"
 
 type Category = { id: string; name: string; slug: string }
 
-const featuredSlugs = ["electronics", "fashion", "footwear", "home"]
-
 export function ShopLayout() {
   const { profile } = useAuth()
   const navigate = useNavigate()
@@ -23,12 +21,7 @@ export function ShopLayout() {
 
   useEffect(() => {
     void api<Category[]>("/api/categories")
-      .then((cats) => {
-        const featured = featuredSlugs
-          .map((slug) => cats.find((category) => category.slug === slug))
-          .filter((category): category is Category => Boolean(category))
-        setCategories(featured)
-      })
+      .then(setCategories)
       .catch(() => setCategories([]))
   }, [])
 
@@ -66,13 +59,13 @@ export function ShopLayout() {
           <Link to="/" aria-label="OrderDine home" className="shrink-0">
             <StoreLogo />
           </Link>
-          <nav className="hidden items-center gap-6 text-sm md:flex">
-            <Link to="/products" className="hover:text-muted-foreground">Products</Link>
+          <nav className="hidden min-w-0 flex-1 items-center gap-6 overflow-x-auto text-sm md:flex">
+            <Link to="/products" className="shrink-0 hover:text-muted-foreground">Products</Link>
             {categories.map((category) => (
-              <Link key={category.id} to={`/categories/${category.id}`} className="hover:text-muted-foreground">{category.name}</Link>
+              <Link key={category.id} to={`/categories/${category.id}`} className="shrink-0 hover:text-muted-foreground">{category.name}</Link>
             ))}
           </nav>
-          <form onSubmit={onSearch} className="ml-auto hidden max-w-sm flex-1 lg:block">
+          <form onSubmit={onSearch} className="ml-auto hidden w-56 shrink-0 lg:block">
             <div className="relative">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search" className="pl-9" />
